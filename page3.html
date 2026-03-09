@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Jeu Quiz Football</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(120deg, #0f2027, #203a43, #2c5364);
+            color: white;
+            text-align: center;
+        }
+
+        header {
+            padding: 30px;
+            font-size: 2.5rem;
+            font-weight: bold;
+        }
+
+        .quiz {
+            background: rgba(0,0,0,0.4);
+            padding: 30px;
+            margin: 40px auto;
+            width: 85%;
+            max-width: 650px;
+            border-radius: 20px;
+        }
+
+        button {
+            display: block;
+            margin: 10px auto;
+            padding: 12px 20px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background: #00c853;
+            color: white;
+            width: 80%;
+        }
+
+        button:hover {
+            background: #009624;
+        }
+
+        .resultat {
+            margin-top: 20px;
+            font-size: 1.4rem;
+            font-weight: bold;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 10px 20px;
+            background: #2196f3;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+        }
+
+        a:hover {
+            background: #1565c0;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>Quiz Football</header>
+
+<div class="quiz">
+    <h2 id="question"></h2>
+
+    <button onclick="repondre(0)" id="btn0"></button>
+    <button onclick="repondre(1)" id="btn1"></button>
+    <button onclick="repondre(2)" id="btn2"></button>
+
+    <div class="resultat" id="resultat"></div>
+</div>
+
+<a href="index.html">Retour à l'accueil</a>
+
+<script>
+    let questions = [
+        {
+            q: "Combien de joueurs par équipe sur le terrain ?",
+            r: ["9", "11", "12"],
+            bonne: 1
+        },
+        {
+            q: "Quel club a le plus de Ligues des Champions ?",
+            r: ["Barcelone", "AC Milan", "Real Madrid"],
+            bonne: 2
+        },
+        {
+            q: "Qui est surnommé le GOAT par beaucoup de fans ?",
+            r: ["Cristiano Ronaldo", "Neymar", "Mbappé"],
+            bonne: 0
+        },
+        {
+            q: "Quelle position protège le but ?",
+            r: ["Défenseur", "Gardien", "Attaquant"],
+            bonne: 1
+        },
+        {
+            q: "Combien de minutes dure un match (sans prolongation) ?",
+            r: ["60 minutes", "90 minutes", "120 minutes"],
+            bonne: 1
+        }
+    ];
+
+    let index = 0;
+    let score = 0;
+
+    function afficherQuestion() {
+        document.getElementById("resultat").innerHTML = "";
+        document.getElementById("question").innerHTML = questions[index].q;
+        document.getElementById("btn0").innerHTML = questions[index].r[0];
+        document.getElementById("btn1").innerHTML = questions[index].r[1];
+        document.getElementById("btn2").innerHTML = questions[index].r[2];
+    }
+
+    function repondre(rep) {
+        if (rep === questions[index].bonne) {
+            score++;
+            document.getElementById("resultat").innerHTML = "Bonne réponse !";
+        } else {
+            document.getElementById("resultat").innerHTML = "Mauvaise réponse";
+        }
+
+        index++;
+
+        setTimeout(() => {
+            if (index < questions.length) {
+                afficherQuestion();
+            } else {
+                document.querySelector(".quiz").innerHTML =
+                    "<h2> Quiz terminé !</h2>" +
+                    "<p>Ton score : " + score + " / " + questions.length + "</p>";
+            }
+        }, 1000);
+    }
+
+    afficherQuestion();
+</script>
+
+</body>
+</html>
